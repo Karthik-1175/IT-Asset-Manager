@@ -74,3 +74,12 @@ if (require.main === module) {
 }
 
 module.exports = { seedDefaultAdmin, seedIfEmpty, startServer };
+
+// At the very bottom of backend/server.js:
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
