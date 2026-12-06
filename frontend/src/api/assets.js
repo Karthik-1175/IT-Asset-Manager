@@ -1,4 +1,5 @@
-const API_ROOT_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const RAW_API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+const API_ROOT_URL = RAW_API_URL.endsWith('/api') ? RAW_API_URL : `${RAW_API_URL}/api`;
 const API_ASSETS_URL = `${API_ROOT_URL}/assets`;
 
 const TOKEN_STORAGE_KEY = 'it_asset_auth_token';
